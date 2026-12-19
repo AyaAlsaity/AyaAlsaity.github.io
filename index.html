@@ -1,270 +1,741 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Aya Alsaity — Head of Mobile Engineering & Mobile Software Architect Portfolio" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Aya Marei Alsaity — Head of Mobile Engineering & Mobile Software Architect. Banking apps, Flutter, Clean Architecture, DDD, Melos, and native platform integration."
+    />
+    <title>Aya Marei Alsaity | Head of Mobile Engineering &amp; Mobile Software Architect</title>
+
+    <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script
-      src="https://kit.fontawesome.com/fa62c117c7.js"
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
       crossorigin="anonymous"
-    ></script>
-    <link rel="stylesheet" href="styles.css" />
-    <title>Aya Alsaity | Head of Mobile Engineering</title>    <!-- Change it your name  --> .
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+            colors: {
+              slatebg: '#090d16',
+              carddark: '#0f172a',
+              accent: '#38bdf8',
+              accent2: '#818cf8',
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Architectural subtle grid and ambient glow accents */
+      .arch-grid {
+        background-image:
+          linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+        background-size: 40px 40px;
+      }
+      html.light .arch-grid {
+        background-image:
+          linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+      }
+      .hero-glow {
+        background: radial-gradient(
+          circle at 50% 0%,
+          rgba(56, 189, 248, 0.16),
+          rgba(129, 140, 248, 0.08) 38%,
+          transparent 70%
+        );
+      }
+      .glass-nav {
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+      .skill-chip.is-hidden {
+        display: none;
+      }
+    </style>
   </head>
-  <body class="dark" id="top">
-    <header class="header center">
-      <h3>
-        <a href="https://www.linkedin.com/in/ayaalsaiy/" target="_blank" class="link"  
-          >AA.</a
+
+  <body
+    id="top"
+    class="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#090d16] dark:text-slate-100 antialiased selection:bg-sky-400/30 selection:text-sky-200 transition-colors duration-300"
+  >
+    <!-- Ambient Background Layer -->
+    <div class="pointer-events-none fixed inset-0 -z-10 arch-grid"></div>
+    <div class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[440px] hero-glow"></div>
+
+    <!-- Sticky Glass Header -->
+    <header
+      class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#090d16]/80 glass-nav"
+    >
+      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <a
+          href="#top"
+          class="group flex items-center gap-2.5 font-semibold tracking-tight text-slate-900 dark:text-white"
         >
-      </h3> <!--use the linkedIn or any link in above href-->
-
-      <nav class="nav center">
-        <ul class="nav__list center">
-          <li class="nav__list-item">
-            <a class="link link--nav" href="#projects">Projects</a>
-          </li>
-          <li class="nav__list-item">
-            <a class="link link--nav" href="#skills">Skills</a>
-          </li>
-          
-          <!--   <li class="nav__list-item">
-            <a class="link link--nav" href="#Exp">Experience</a>
-          </li>-->
-        </ul>
-
-        
-
-        <button
-          type="button"
-          aria-label="toggle navigation"
-          class="btn btn--icon nav__hamburger"
-        >
-          <i aria-hidden="true" class="fas fa-bars"></i>
-        </button>
-      </nav>
-    </header>
-
-    <main>
-      <!-- About -->
-      <div class="about center">
-        <h1>Hi, I am <span class="about__name">AYA ALSAITY</span></h1>
-        <h2 class="about__role">Head of Mobile Engineering | Mobile Software Architect</h2>
-        <p class="about__desc"> <!-- Edit the About make sure you add your degree!-->
-          Mobile Engineering Leader and Software Architect specializing in building, architecting, and maintaining production-grade financial and banking mobile applications with Flutter and Dart.
-          Experienced in Clean Architecture, Domain-Driven Design (DDD), Melos monorepo workflows, native Android/iOS integrations, multi-application build setups, and Shorebird OTA releases.
-          Holding a B.Sc. in Information Technology (University of Benghazi, 2024) and currently pursuing an M.Sc. in Cybersecurity at the University of Benghazi.
-        </p> <!-- about you -->
-        <br>
-        <a href="mailto:alsaityaya94@gmail.com">Mail: alsaityaya94@gmail.com </a><p> Contact: +218-92-324-8196</p>  <!--Change it to your mail id and contact no-->
-      </br>
-      
-
-        <div class="about__contact center">
-          <!-- <a href="https://drive.google.com/file/d/1AqX03sb5rbeaPXoOOZ5z7z3cPne79wKI/view?usp=sharing" target="_blank"  > <!-- drive link for resume-->
-            <!-- <span class="btn--outline">CV</span>  -->
-          <!-- </a> -->
-
-          <a
-            href="https://github.com/AyaAlsaity" target="_blank"
-            aria-label="github"
-            class="link link--icon"
+          <span
+            class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 to-indigo-500 text-sm font-bold text-slate-950 shadow-sm"
           >
-            <i aria-hidden="true" class="fab fa-github"></i>
-          </a> <!-- Github profile Link-->
+            AA
+          </span>
+          <span class="text-sm sm:text-base">Aya Alsaity</span>
+        </a>
 
-          <a
-            href="https://www.linkedin.com/in/ayaalsaiy/" target="_blank"  
-            aria-label="linkedin"
-            class="link link--icon"
-          > 
-            <i aria-hidden="true" class="fab fa-linkedin"></i>
-          </a> <!-- LinledIn profile Link-->
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#experience" class="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">Experience</a>
+          <a href="#projects" class="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">Projects</a>
+          <a href="#skills" class="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">Skills</a>
+          <a href="#leadership" class="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">Leadership</a>
+          <a href="#education" class="hover:text-sky-500 dark:hover:text-sky-400 transition-colors">Education</a>
+        </nav>
+
+        <!-- Actions: Theme Toggle & Mobile Menu Button -->
+        <div class="flex items-center gap-2">
+          <button
+            id="btn-theme"
+            type="button"
+            aria-label="Toggle dark or light theme"
+            class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:border-sky-400/60 hover:text-sky-500 dark:hover:text-sky-400 transition-all"
+          >
+            <i id="theme-icon" class="fa-solid fa-sun text-sm" aria-hidden="true"></i>
+          </button>
+
+          <button
+            id="btn-menu"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            class="flex md:hidden h-10 w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 text-slate-700 dark:text-slate-200"
+          >
+            <i id="menu-icon" class="fa-solid fa-bars text-sm" aria-hidden="true"></i>
+          </button>
         </div>
       </div>
 
-      <section id="experience" class="section experience">
-        <h2 class="section__title">Professional Experience</h2>
-        <div class="projects__grid">
-          <div class="project">
-            <h3>Sarab Tech Company</h3>
-            <h4>Head of Mobile Engineering (2025 – Present) | Senior Mobile Software Lead (2024 – 2025)</h4>
-            <p class="project__description">
-              Leading mobile engineering for production banking applications, Clean Architecture &amp; DDD adoption, Melos monorepo workflows, shared-codebase Android build setups, Shorebird OTA, and full App Store/Google Play lifecycles.
-            </p>
-            <ul class="project__stack">
-              <li class="project__stack-item">Engineering Leadership</li>
-              <li class="project__stack-item">Clean Architecture &amp; DDD</li>
-              <li class="project__stack-item">Melos &amp; Shorebird OTA</li>
-            </ul>
-            <a href="https://www.linkedin.com/company/sarabtech/" target="_blank" class="link link--icon">
-                <i aria-hidden="true" class="fas fa-link"></i>
-            </a>
-          </div>
-          <div class="project">
-            <h3>Almdade Company</h3>
-            <h4>Flutter Developer | 06/2023 – 08/2023</h4>
-            <p class="project__description">
-              Developed Flutter and Dart mobile features, integrated REST APIs, and handled local persistence with SQLite and HTTP Client.
-            </p>
-            <ul class="project__stack">
-              <li class="project__stack-item">Flutter &amp; Dart</li>
-              <li class="project__stack-item">REST APIs</li>
-              <li class="project__stack-item">SQLite</li>
-            </ul>
-          </div>
-          <div class="project">
-            <h3>Fannak Company</h3>
-            <h4>WordPress Developer | 01/2023 – 2024</h4>
-            <p class="project__description">
-              Built and maintained responsive, multilingual WordPress websites tailored to project requirements.
-            </p>
-            <ul class="project__stack">
-              <li class="project__stack-item">WordPress</li>
-              <li class="project__stack-item">Responsive UI</li>
-            </ul>
-          </div>
+      <!-- Mobile Drawer -->
+      <div
+        id="mobile-drawer"
+        class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#090d16]/95 px-4 py-4"
+      >
+        <div class="flex flex-col space-y-2 text-sm font-medium">
+          <a href="#experience" class="drawer-link rounded-xl px-3 py-2.5 hover:bg-slate-100 dark:hover:bg-slate-800/70">Experience</a>
+          <a href="#projects" class="drawer-link rounded-xl px-3 py-2.5 hover:bg-slate-100 dark:hover:bg-slate-800/70">Projects</a>
+          <a href="#skills" class="drawer-link rounded-xl px-3 py-2.5 hover:bg-slate-100 dark:hover:bg-slate-800/70">Skills</a>
+          <a href="#leadership" class="drawer-link rounded-xl px-3 py-2.5 hover:bg-slate-100 dark:hover:bg-slate-800/70">Leadership &amp; Honors</a>
+          <a href="#education" class="drawer-link rounded-xl px-3 py-2.5 hover:bg-slate-100 dark:hover:bg-slate-800/70">Education &amp; Languages</a>
         </div>
-      </section>
+      </div>
+    </header>
 
-      <!-- Projects -->
-      <section id="projects" class="section projects">
-        <h2 class="section__title">Projects</h2>
-
-        <div class="projects__grid">
-          <div class="project">
-            <h3>Shared-Codebase Banking Apps</h3>
-            <h4>Sarab Tech</h4>
-            <p class="project__description">
-              Multi-application Android build setup supporting Medit Bank and Nubank from one codebase and branch with isolated IDs, environments, and signing configs, alongside Shorebird OTA and iOS/Android release workflows.
-            </p>
-
-            <ul class="project__stack">
-              <li class="project__stack-item">Flutter &amp; Kotlin</li>
-              <li class="project__stack-item">DDD &amp; Melos</li>
-              <li class="project__stack-item">Shorebird OTA</li>
-            </ul>
-          </div>
-
-          <div class="project">
-            <h3>Smart Bank Architecture</h3>
-            <h4>Hybrid Multi-Platform System</h4>
-            <p class="project__description">
-              Feature-first Clean Architecture + DDD financial blueprint across Mobile, Web, and Desktop with BLoC, GetIt, AutoRoute guards, Dio interceptors, biometric auth, and encrypted storage.
-            </p>
-
-            <ul class="project__stack">
-              <li class="project__stack-item">Clean Architecture</li>
-              <li class="project__stack-item">BLoC &amp; AutoRoute</li>
-              <li class="project__stack-item">Dio Security</li>
-            </ul>
-          </div>
-
-          <div class="project">
-            <h3>Hewalati App</h3> <!--Peoject Title -->
-            <h4>06/2023 – 10/2023</h4>
-            <p class="project__description">
-              Almdad Company
-            </p> <!--Project description-->
-            <p class="project__description">
-              A complete exchange system on phone.
-            </p> <!--Project description-->
-            <ul class="project__stack">
-              <li class="project__stack-item">Flutter</li>
-              <li class="project__stack-item">APIs and Store data in SQFLITE</li>
-              <li class="project__stack-item">Provider State Management</li>
-              <li class="project__stack-item">HTTP-CLIENT</li>
-              
-            </ul>
-
-            <a
-              href="https://www.facebook.com/story.php?story_fbid=657276279930033&id=100069429991926&mibextid=K8Wfd2&rdid=8a86Ffn5v8BLAsCb" target="_blank"
-              aria-label=" more details"
-              class="link link--icon"
-            >  <!--Project link-->
-
-              <i aria-hidden="true" class="fab fa-facebook"></i>
-            </a>
-            
-          </div>
-
-          <div class="project">
-            <h3>MyCoins</h3>
-            <h4>03/2023</h4>
-            <p class="project__description">
-              Final project in camp
-            </p>
-             <p class="project__description">
-              MyCoins is an application dedicated to trading owners and people interested in it,
-              helping them to know the popular currencies, currency fluctuations,
-              and all important information for the trader.
-            </p>
-            <ul class="project__stack">
-              <li class="project__stack-item">Flutter</li>
-              <li class="project__stack-item">Firebase [Authentication,Cloud Firestore,Notification]</li>
-              <li class="project__stack-item">EmailJS [Send Messaging in email]</li>
-            </ul>
-
-            <a
-              href="https://github.com/AyaAlsaity/-My-Coins-App" target="_blank"
-              aria-label="https://github.com/AyaAlsaity/-My-Coins-App"
-              class="link link--icon"
+    <main class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <!-- Hero Section -->
+      <section class="pt-14 pb-12 sm:pt-20 sm:pb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-8 space-y-6">
+            <div
+              class="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-3.5 py-1.5 text-xs font-medium text-sky-600 dark:text-sky-300"
             >
-              <i aria-hidden="true" class="fab fa-github"></i>
-            </a>
-            
+              <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+              Benghazi, Libya &bull; Production Banking &amp; Mobile Architecture
+            </div>
+
+            <div class="space-y-3">
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white">
+                Aya Marei Alsaity
+              </h1>
+              <p class="text-lg sm:text-2xl font-medium bg-gradient-to-r from-sky-500 via-cyan-400 to-indigo-400 bg-clip-text text-transparent">
+                Head of Mobile Engineering | Mobile Software Architect
+              </p>
+            </div>
+
+            <p class="max-w-3xl text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+              Mobile engineering leader and software architect specializing in building, architecting, and maintaining
+              production-grade banking applications with <strong class="font-semibold text-slate-900 dark:text-white">Flutter &amp; Dart</strong>,
+              <strong class="font-semibold text-slate-900 dark:text-white">Clean Architecture</strong>,
+              <strong class="font-semibold text-slate-900 dark:text-white">Domain-Driven Design (DDD)</strong>, and
+              <strong class="font-semibold text-slate-900 dark:text-white">Melos monorepos</strong>. Focused on shared-codebase
+              build engineering, native Android/iOS platform integration, Shorebird OTA releases, and resilient engineering standards.
+            </p>
+
+            <!-- Direct Contact & Social Links -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="mailto:alsaityaya94@gmail.com"
+                class="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-sky-400 transition-colors"
+              >
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                alsaityaya94@gmail.com
+              </a>
+              <a
+                href="tel:+218923248196"
+                class="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/80 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:border-sky-400/60 transition-colors"
+              >
+                <i class="fa-solid fa-phone text-sky-400" aria-hidden="true"></i>
+                +218-92-324-8196
+              </a>
+              <a
+                href="https://www.linkedin.com/in/ayaalsaiy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn Profile"
+                class="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/80 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:border-sky-400/60 transition-colors"
+              >
+                <i class="fa-brands fa-linkedin text-sky-400" aria-hidden="true"></i>
+                LinkedIn
+              </a>
+              <a
+                href="https://github.com/AyaAlsaity"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub Profile"
+                class="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/80 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:border-sky-400/60 transition-colors"
+              >
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                GitHub
+              </a>
+            </div>
+          </div>
+
+          <!-- Philosophy & Snapshot Card -->
+          <aside
+            class="lg:col-span-4 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/85 dark:bg-slate-900/75 p-6 shadow-sm space-y-5"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs uppercase tracking-wider text-sky-500 dark:text-sky-400">
+                Engineering Philosophy
+              </span>
+              <i class="fa-solid fa-compass-drafting text-slate-400" aria-hidden="true"></i>
+            </div>
+            <blockquote class="border-l-2 border-sky-400 pl-4 text-sm italic leading-relaxed text-slate-700 dark:text-slate-200">
+              &ldquo;The code I write today should be maintainable 5 years from now.&rdquo;
+            </blockquote>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-shield-halved mt-1 text-sky-400" aria-hidden="true"></i>
+                <span><strong class="text-slate-900 dark:text-white">Security is foundational:</strong> Built into banking flows, not bolted on.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-layer-group mt-1 text-indigo-400" aria-hidden="true"></i>
+                <span><strong class="text-slate-900 dark:text-white">Architecture first:</strong> Clean boundaries before feature velocity.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-rocket mt-1 text-emerald-400" aria-hidden="true"></i>
+                <span><strong class="text-slate-900 dark:text-white">Ship fast, stay clean:</strong> Repeatable builds, OTA safety, zero drift.</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Experience Section -->
+      <section id="experience" class="py-12 sm:py-16 border-t border-slate-200/80 dark:border-slate-800/80">
+        <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-sky-500 dark:text-sky-400">Career Progression</p>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Professional Experience
+            </h2>
+          </div>
+          <span class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Web &rarr; Flutter &rarr; Mobile Leadership</span>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Sarab Tech (Continuous Tenure) -->
+          <article
+            class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/70 p-6 sm:p-8"
+          >
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-5 border-b border-slate-200/80 dark:border-slate-800">
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <h3 class="text-xl font-bold text-slate-900 dark:text-white">Sarab Tech</h3>
+                  <a
+                    href="https://www.linkedin.com/company/sarabtech/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Sarab Tech LinkedIn"
+                    class="text-sky-500 hover:text-sky-400 text-sm"
+                  >
+                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                  </a>
+                </div>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Continuous tenure with progressive leadership roles</p>
+              </div>
+              <span class="inline-flex w-fit items-center rounded-lg bg-sky-500/10 border border-sky-400/30 px-3 py-1 font-mono text-xs font-medium text-sky-600 dark:text-sky-300">
+                February 2024 &ndash; Present
+              </span>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <!-- Head of Mobile Engineering -->
+              <div class="rounded-xl border border-slate-200/80 dark:border-slate-800/90 bg-slate-50/80 dark:bg-slate-950/50 p-5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h4 class="font-semibold text-slate-900 dark:text-white">Head of Mobile Engineering</h4>
+                  <span class="font-mono text-xs text-sky-500 dark:text-sky-400">2025 &ndash; Present</span>
+                </div>
+                <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-4">
+                  <li>Lead mobile engineering activities, technical decision-making, architecture standards, and production banking delivery.</li>
+                  <li>Architect with Flutter &amp; Dart, Clean Architecture, Domain-Driven Design (DDD), and Melos monorepos.</li>
+                  <li>Implemented a shared-codebase Android build system generating independent Medit Bank and Nubank APKs from one branch.</li>
+                  <li>Manage Shorebird OTA releases, native Android/iOS integrations, tooling standardization, and complex incident triage.</li>
+                </ul>
+              </div>
+
+              <!-- Senior Mobile Software Lead -->
+              <div class="rounded-xl border border-slate-200/80 dark:border-slate-800/90 bg-slate-50/80 dark:bg-slate-950/50 p-5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h4 class="font-semibold text-slate-900 dark:text-white">Senior Mobile Software Lead</h4>
+                  <span class="font-mono text-xs text-indigo-400">2024 &ndash; 2025</span>
+                </div>
+                <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-4">
+                  <li>Led and contributed to Flutter banking applications built on scalable Clean Architecture layers.</li>
+                  <li>Integrated RESTful APIs with Dio networking, token/refresh-token management, and security-sensitive auth flows.</li>
+                  <li>Resolved Android and iOS platform integration issues alongside backend engineers and UI/UX designers.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Earlier Roles -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/70 p-6 space-y-3">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900 dark:text-white">Flutter Developer</h3>
+                  <p class="text-sm font-medium text-sky-500 dark:text-sky-400">Almdade Company</p>
+                </div>
+                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">06/2023 &ndash; 08/2023</span>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Built Flutter and Dart mobile features, integrated REST APIs, handled data encoding/decoding, and managed local persistence with SQLite and HTTP Client.
+              </p>
+            </article>
+
+            <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/70 p-6 space-y-3">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900 dark:text-white">WordPress Developer</h3>
+                  <p class="text-sm font-medium text-indigo-400">Fannak Company</p>
+                </div>
+                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">01/2023 &ndash; 2024</span>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Developed and maintained responsive, multilingual WordPress websites and customized functionality and layouts around client requirements.
+              </p>
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- Skills -->
-      <section class="section skills" id="skills">
-        <h2 class="section__title">Core Skills</h2>
-        <ul class="skills__list">
-          <li class="skills__list-item btn btn--plain">Flutter &amp; Dart</li>
-          <li class="skills__list-item btn btn--plain">Kotlin &amp; Native Android</li>
-          <li class="skills__list-item btn btn--plain">iOS Platform Integration</li>
-          <li class="skills__list-item btn btn--plain">Clean Architecture</li>
-          <li class="skills__list-item btn btn--plain">Domain-Driven Design (DDD)</li>
-          <li class="skills__list-item btn btn--plain">Melos &amp; Monorepo</li>
-          <li class="skills__list-item btn btn--plain">Shorebird OTA</li>
-          <li class="skills__list-item btn btn--plain">Multi-App Build Config</li>
-          <li class="skills__list-item btn btn--plain">BLoC (Advanced)</li>
-          <li class="skills__list-item btn btn--plain">Provider / GetX</li>
-          <li class="skills__list-item btn btn--plain">Dio &amp; Interceptors</li>
-          <li class="skills__list-item btn btn--plain">AutoRoute &amp; Auth Guards</li>
-          <li class="skills__list-item btn btn--plain">GetIt / Dependency Injection</li>
-          <li class="skills__list-item btn btn--plain">Token &amp; Refresh Auth</li>
-          <li class="skills__list-item btn btn--plain">Biometric &amp; Encrypted Storage</li>
-          <li class="skills__list-item btn btn--plain">REST APIs &amp; SQLite</li>
-          <li class="skills__list-item btn btn--plain">Git &amp; Release Workflows</li>
-          <li class="skills__list-item btn btn--plain">WordPress</li>
-        </ul>
+      <!-- Projects Section -->
+      <section id="projects" class="py-12 sm:py-16 border-t border-slate-200/80 dark:border-slate-800/80">
+        <div class="mb-8">
+          <p class="font-mono text-xs uppercase tracking-widest text-sky-500 dark:text-sky-400">Architecture &amp; Delivery</p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Featured Projects
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Shared-Codebase Banking Apps -->
+          <article class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/70 p-6 flex flex-col justify-between hover:border-sky-400/50 transition-colors">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-sky-500 dark:text-sky-400">Sarab Tech &bull; Production</span>
+                <i class="fa-solid fa-building-columns text-slate-400 group-hover:text-sky-400 transition-colors" aria-hidden="true"></i>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white">Shared-Codebase Banking Apps</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Native Android build architecture supporting both <strong>Medit Bank</strong> and <strong>Nubank</strong> from a single codebase and Git branch with separate application IDs, environment files, signing configurations, and independent APK generation.
+              </p>
+            </div>
+            <ul class="mt-5 flex flex-wrap gap-2">
+              <li class="rounded-lg bg-slate-100 dark:bg-slate-800/90 px-2.5 py-1 font-mono text-xs text-slate-700 dark:text-slate-200">Flutter &amp; Kotlin</li>
+              <li class="rounded-lg bg-slate-100 dark:bg-slate-800/90 px-2.5 py-1 font-mono text-xs text-slate-700 dark:text-slate-200">Melos Monorepo</li>
+              <li class="rounded-lg bg-slate-100 dark:bg-slate-800/90 px-2.5 py-1 font-mono text-xs text-slate-700 dark:text-slate-200">Shorebird OTA</li>
+            </ul>
+          </article>
+
+          <!-- Smart Bank -->
+          <article class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/70 p-6 flex flex-col justify-between hover:border-sky-400/50 transition-colors">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-indigo-400">Architecture Blueprint &bull; Multi-Platform</span>
+                <i class="fa-solid fa-sitemap text-slate-400 group-hover:text-indigo-400 transition-colors" aria-hidden="true"></i>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white">Smart Bank (Clean Architecture + DDD)</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Hybrid feature-first financial blueprint across Mobile, Web, and Desktop enforcing strict layer isolation, Mapper patterns, BLoC, GetIt DI, AutoRoute guards, Dio interceptors, biometric gates, and encrypted storage.
+              </p>
+            </div>
+            <ul class="mt-5 flex flex-wrap gap-2">
+              <li class="rounded-lg bg-slate-100 dark:bg-slate-800/90 px-2.5 py-1 font-mono text-xs text-slate-700 dark:text-slate-200">DDD &amp; BLoC</li>
+              <li class="rounded-lg bg-slate-100 dark:bg-slate-800/90 px-2.5 py-1 font-mono text-xs text-slate-700 dark:text-slate-200">AutoRoute &amp; GetIt</li>
+              <li class="rounded-lg bg-slate-100 dark:bg-slate-800/90 px-2.5 py-1 font-mono text-xs text-slate-700 dark:text-slate-200">Dio Security</li>
+            </ul>
+          </article>
+
+          <!-- Hewalati App -->
+          <article class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/70 p-6 flex flex-col justify-between hover:border-sky-400/50 transition-colors">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Almdade Company &bull; 06/2023 &ndash; 10/2023</span>
+                <a
+                  href="https://www.facebook.com/story.php?story_fbid=657276279930033&id=100069429991926&mibextid=K8Wfd2&rdid=8a86Ffn5v8BLAsCb"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Hewalati App details"
+                  class="text-slate-400 hover:text-sky-400 transition-colors"
+                >
+                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white">Hewalati App</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Mobile exchange application featuring REST API integration, SQLite local data storage, Provider state management, and HTTP client networking.
+              </p>
+            </div>
+            <ul class="mt-5 flex flex-wrap gap-2">
+              <li class="rounded-lg bg-slate-100 dark:bg-slate-800/90 px-2.5 py-1 font-mono text-xs text-slate-700 dark:text-slate-200">Flutter</li>
+              <li class="rounded-lg bg-slate-100 dark:bg-slate-800/90 px-2.5 py-1 font-mono text-xs text-slate-700 dark:text-slate-200">SQLite</li>
+              <li class="rounded-lg bg-slate-100 dark:bg-slate-800/90 px-2.5 py-1 font-mono text-xs text-slate-700 dark:text-slate-200">Provider</li>
+            </ul>
+          </article>
+
+          <!-- MyCoins -->
+          <article class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/70 p-6 flex flex-col justify-between hover:border-sky-400/50 transition-colors">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Camp Capstone &bull; 03/2023</span>
+                <a
+                  href="https://github.com/AyaAlsaity/-My-Coins-App"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="MyCoins GitHub Repository"
+                  class="text-slate-400 hover:text-sky-400 transition-colors"
+                >
+                  <i class="fa-brands fa-github text-lg" aria-hidden="true"></i>
+                </a>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white">MyCoins</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Currency tracking and trading information app built with Flutter, Firebase authentication, Cloud Firestore, push notifications, and EmailJS messaging.
+              </p>
+            </div>
+            <ul class="mt-5 flex flex-wrap gap-2">
+              <li class="rounded-lg bg-slate-100 dark:bg-slate-800/90 px-2.5 py-1 font-mono text-xs text-slate-700 dark:text-slate-200">Flutter</li>
+              <li class="rounded-lg bg-slate-100 dark:bg-slate-800/90 px-2.5 py-1 font-mono text-xs text-slate-700 dark:text-slate-200">Firebase</li>
+              <li class="rounded-lg bg-slate-100 dark:bg-slate-800/90 px-2.5 py-1 font-mono text-xs text-slate-700 dark:text-slate-200">EmailJS</li>
+            </ul>
+          </article>
+        </div>
       </section>
 
-    <footer class="footer">
-      <a
-        href="https://github.com/AyaAlsaity"
-        class="link footer__link"
-      >  
-        Created By Aya Alsaity! 2026<!-- edit it to your name -->
-      </a>
+      <!-- Categorized & Filterable Core Skills -->
+      <section id="skills" class="py-12 sm:py-16 border-t border-slate-200/80 dark:border-slate-800/80">
+        <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-sky-500 dark:text-sky-400">Technical Matrix</p>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Core Technical Skills
+            </h2>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div id="skill-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filter skills by category">
+            <button data-filter="all" type="button" class="skill-filter-btn active rounded-xl bg-sky-500 px-3.5 py-1.5 text-xs font-semibold text-slate-950">
+              All
+            </button>
+            <button data-filter="mobile" type="button" class="skill-filter-btn rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-sky-400/60">
+              Mobile &amp; Native
+            </button>
+            <button data-filter="arch" type="button" class="skill-filter-btn rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-sky-400/60">
+              Architecture
+            </button>
+            <button data-filter="build" type="button" class="skill-filter-btn rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-sky-400/60">
+              Build &amp; Release
+            </button>
+            <button data-filter="security" type="button" class="skill-filter-btn rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-sky-400/60">
+              Networking &amp; Auth
+            </button>
+          </div>
+        </div>
+
+        <div id="skills-grid" class="flex flex-wrap gap-2.5">
+          <span data-cat="mobile" class="skill-chip rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 px-3.5 py-2 text-sm font-medium">Flutter &amp; Dart</span>
+          <span data-cat="mobile" class="skill-chip rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 px-3.5 py-2 text-sm font-medium">Kotlin &amp; Native Android</span>
+          <span data-cat="mobile" class="skill-chip rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 px-3.5 py-2 text-sm font-medium">iOS Platform Integration</span>
+          <span data-cat="mobile" class="skill-chip rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 px-3.5 py-2 text-sm font-medium">WordPress</span>
+          <span data-cat="arch" class="skill-chip rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 px-3.5 py-2 text-sm font-medium">Clean Architecture</span>
+          <span data-cat="arch" class="skill-chip rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 px-3.5 py-2 text-sm font-medium">Domain-Driven Design (DDD)</span>
+          <span data-cat="arch" class="skill-chip rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 px-3.5 py-2 text-sm font-medium">Melos &amp; Monorepo</span>
+          <span data-cat="arch" class="skill-chip rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 px-3.5 py-2 text-sm font-medium">BLoC (Advanced)</span>
+          <span data-cat="arch" class="skill-chip rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 px-3.5 py-2 text-sm font-medium">AutoRoute &amp; Guards</span>
+          <span data-cat="arch" class="skill-chip rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 px-3.5 py-2 text-sm font-medium">GetIt / Dependency Injection</span>
+          <span data-cat="build" class="skill-chip rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 px-3.5 py-2 text-sm font-medium">Shorebird OTA</span>
+          <span data-cat="build" class="skill-chip rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 px-3.5 py-2 text-sm font-medium">Multi-App Build Setup</span>
+          <span data-cat="build" class="skill-chip rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 px-3.5 py-2 text-sm font-medium">Gradle / AGP Modernization</span>
+          <span data-cat="build" class="skill-chip rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 px-3.5 py-2 text-sm font-medium">Git &amp; Release Workflows</span>
+          <span data-cat="security" class="skill-chip rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 px-3.5 py-2 text-sm font-medium">Dio &amp; Interceptors</span>
+          <span data-cat="security" class="skill-chip rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 px-3.5 py-2 text-sm font-medium">REST APIs &amp; SQLite</span>
+          <span data-cat="security" class="skill-chip rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 px-3.5 py-2 text-sm font-medium">Token &amp; Refresh Auth</span>
+          <span data-cat="security" class="skill-chip rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 px-3.5 py-2 text-sm font-medium">Biometrics &amp; Encrypted Storage</span>
+        </div>
+      </section>
+
+      <!-- Community Leadership & Honors -->
+      <section id="leadership" class="py-12 sm:py-16 border-t border-slate-200/80 dark:border-slate-800/80">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-widest text-sky-500 dark:text-sky-400">Community &amp; Mentorship</p>
+              <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+                Leadership Experience
+              </h2>
+            </div>
+
+            <div class="space-y-4">
+              <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/70 p-5 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="font-bold text-slate-900 dark:text-white">GDSC Lead &mdash; Google Developer Student Clubs</h3>
+                  <span class="font-mono text-xs text-slate-500 dark:text-slate-400">08/2023 &ndash; 08/2024</span>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-300">
+                  University of Benghazi. Led technical bootcamps (UI/UX, Flutter, backend infrastructure) and guided teams for the annual Solution Challenge (DevFest) aligned with UN SDGs.
+                </p>
+              </article>
+
+              <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/70 p-5 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="font-bold text-slate-900 dark:text-white">Software Lead &mdash; LYBOTICS Insistence Team</h3>
+                  <span class="font-mono text-xs text-slate-500 dark:text-slate-400">12/2022 &ndash; 12/2024</span>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-300">
+                  Led Java robotics control programming for FTC competitions and mentored students in OOP, sensor integration, and Git workflows.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-5">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-widest text-indigo-400">Recognition</p>
+              <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+                Honors &amp; Awards
+              </h2>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/70 p-5">
+              <ul class="space-y-4 text-sm text-slate-700 dark:text-slate-200">
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-trophy mt-1 text-amber-400" aria-hidden="true"></i>
+                  <div>
+                    <p class="font-semibold text-slate-900 dark:text-white">1st Place &mdash; Inspiration Award</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">LYBOTICS Regional Robotics Competition &bull; Feb 2023</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-award mt-1 text-sky-400" aria-hidden="true"></i>
+                  <div>
+                    <p class="font-semibold text-slate-900 dark:text-white">Top 10 Freelancer &amp; Seed Funding Award</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">BINA Business Incubator Competition &bull; Dec 2022</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-medal mt-1 text-indigo-400" aria-hidden="true"></i>
+                  <div>
+                    <p class="font-semibold text-slate-900 dark:text-white">3rd Place &mdash; Regional Robotics Tournament</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">LYBOTICS Robotics Competition (Benghazi) &bull; Feb 2022</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education & Languages -->
+      <section id="education" class="py-12 sm:py-16 border-t border-slate-200/80 dark:border-slate-800/80">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div class="md:col-span-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/70 p-6 space-y-4">
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">Education</h2>
+            <div class="space-y-3 text-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 dark:border-slate-800 pb-3">
+                <div>
+                  <p class="font-semibold text-slate-900 dark:text-white">M.Sc. in Cybersecurity</p>
+                  <p class="text-slate-500 dark:text-slate-400">University of Benghazi</p>
+                </div>
+                <span class="font-mono text-xs text-sky-500 dark:text-sky-400">In Progress</span>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p class="font-semibold text-slate-900 dark:text-white">B.Sc. in Information Technology</p>
+                  <p class="text-slate-500 dark:text-slate-400">University of Benghazi</p>
+                </div>
+                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">2021 &ndash; 2024</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/70 p-6 space-y-4">
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">Languages</h2>
+            <ul class="space-y-3 text-sm">
+              <li class="flex items-center justify-between">
+                <span class="font-medium text-slate-900 dark:text-white">Arabic</span>
+                <span class="rounded-md bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-xs text-slate-600 dark:text-slate-300">Native</span>
+              </li>
+              <li class="flex items-center justify-between">
+                <span class="font-medium text-slate-900 dark:text-white">English</span>
+                <span class="rounded-md bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-xs text-slate-600 dark:text-slate-300">Professional Working</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-8 text-center text-sm text-slate-500 dark:text-slate-400">
+      <div class="mx-auto max-w-6xl px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p>Aya Marei Alsaity &bull; Head of Mobile Engineering</p>
+        <div class="flex items-center gap-4">
+          <a href="https://github.com/AyaAlsaity" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400">GitHub</a>
+          <a href="https://www.linkedin.com/in/ayaalsaiy/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400">LinkedIn</a>
+          <a href="mailto:alsaityaya94@gmail.com" class="hover:text-sky-400">Email</a>
+        </div>
+      </div>
     </footer>
 
-    <div class="scroll-container">
-    <div class="scroll-top">
-      <a aria-label="Scroll up" href="#top">
-        <i aria-hidden="true" class="fas fa-arrow-up"></i>
-      </a>
-    </div>
-    </div>
+    <!-- Scroll to Top Button -->
+    <button
+      id="btn-scroll-top"
+      type="button"
+      aria-label="Scroll to top"
+      class="hidden fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-sky-500 text-slate-950 shadow-lg hover:bg-sky-400 transition-all"
+    >
+      <i class="fa-solid fa-arrow-up text-sm" aria-hidden="true"></i>
+    </button>
 
-    <script src="./script.js"></script>
+    <script>
+      (function () {
+        const htmlEl = document.documentElement;
+        const themeBtn = document.getElementById('btn-theme');
+        const themeIcon = document.getElementById('theme-icon');
+        const menuBtn = document.getElementById('btn-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const drawer = document.getElementById('mobile-drawer');
+        const scrollTopBtn = document.getElementById('btn-scroll-top');
+        const filterButtons = document.querySelectorAll('.skill-filter-btn');
+        const skillChips = document.querySelectorAll('.skill-chip');
+
+        // Safe theme application with null checks
+        function applyTheme(mode) {
+          const isDark = mode === 'dark';
+          htmlEl.classList.toggle('dark', isDark);
+          htmlEl.classList.toggle('light', !isDark);
+          if (themeIcon) {
+            themeIcon.className = isDark ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
+          }
+          try {
+            localStorage.setItem('aya-portfolio-theme', mode);
+          } catch (_) {
+            // Ignore storage restrictions
+          }
+        }
+
+        let savedTheme = 'dark';
+        try {
+          savedTheme = localStorage.getItem('aya-portfolio-theme') || 'dark';
+        } catch (_) {
+          savedTheme = 'dark';
+        }
+        applyTheme(savedTheme);
+
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            const nextTheme = htmlEl.classList.contains('dark') ? 'light' : 'dark';
+            applyTheme(nextTheme);
+          });
+        }
+
+        // Responsive mobile drawer
+        if (menuBtn && drawer) {
+          menuBtn.addEventListener('click', function () {
+            const isOpen = !drawer.classList.contains('hidden');
+            drawer.classList.toggle('hidden', isOpen);
+            menuBtn.setAttribute('aria-expanded', String(!isOpen));
+            if (menuIcon) {
+              menuIcon.className = isOpen ? 'fa-solid fa-bars text-sm' : 'fa-solid fa-xmark text-sm';
+            }
+          });
+
+          drawer.querySelectorAll('.drawer-link').forEach(function (link) {
+            link.addEventListener('click', function () {
+              drawer.classList.add('hidden');
+              menuBtn.setAttribute('aria-expanded', 'false');
+              if (menuIcon) {
+                menuIcon.className = 'fa-solid fa-bars text-sm';
+              }
+            });
+          });
+        }
+
+        // Filterable core skills
+        filterButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const category = btn.getAttribute('data-filter') || 'all';
+
+            filterButtons.forEach(function (item) {
+              const active = item === btn;
+              item.className = active
+                ? 'skill-filter-btn active rounded-xl bg-sky-500 px-3.5 py-1.5 text-xs font-semibold text-slate-950'
+                : 'skill-filter-btn rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-sky-400/60';
+            });
+
+            skillChips.forEach(function (chip) {
+              const chipCat = chip.getAttribute('data-cat');
+              const show = category === 'all' || chipCat === category;
+              chip.classList.toggle('is-hidden', !show);
+            });
+          });
+        });
+
+        // Scroll-to-top visibility
+        function toggleScrollButton() {
+          if (!scrollTopBtn) return;
+          const y = window.scrollY || document.documentElement.scrollTop || 0;
+          scrollTopBtn.classList.toggle('hidden', y < 400);
+        }
+
+        window.addEventListener('scroll', toggleScrollButton, { passive: true });
+        toggleScrollButton();
+
+        if (scrollTopBtn) {
+          scrollTopBtn.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
